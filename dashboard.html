@@ -63,7 +63,7 @@
   .wval { font-size: 135px; }
   .wunit { font-size: 44px; margin: 10px 0 0 12px; }
   #tempCard { flex: 1; min-width: 0; padding: 36px 48px; display: flex; flex-direction: column; }
-  #curCard { width: 740px; flex: none; padding: 36px 48px; display: flex; flex-direction: column; margin-right: 60px; }
+  #curCard { width: 800px; flex: none; padding: 36px 48px; display: flex; flex-direction: column; margin-right: 60px; }
   .chead { font-size: 40px; color: #a9bacb; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; }
   .csub { font-size: 36px; color: #a9bacb; line-height: 1.2; margin-top: 4px; }
   .cbody { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -109,12 +109,11 @@
       <div class="card" id="windCard">
         <div class="chead">Vind</div><div class="csub" id="windTitle">&nbsp;</div>
         <div class="windbody">
-          <svg viewBox="0 0 500 500" width="390" height="390" role="img" aria-label="Vindriktning">
+          <svg viewBox="0 0 500 500" width="340" height="340" role="img" aria-label="Vindriktning">
             <circle cx="250" cy="250" r="170" fill="none" stroke="#2a4058" stroke-width="6"/>
             <g stroke="#8fa3b8" stroke-width="8" stroke-linecap="round"><line x1="250" y1="80" x2="250" y2="112"/><line x1="420" y1="250" x2="388" y2="250"/><line x1="250" y1="420" x2="250" y2="388"/><line x1="80" y1="250" x2="112" y2="250"/></g>
-            <g fill="#f2f6fa" font-size="48" font-weight="700" text-anchor="middle" font-family="Segoe UI,Roboto,Arial,sans-serif"><text x="250" y="56">N</text><text x="464" y="266">Ö</text><text x="250" y="486">S</text><text x="36" y="266">V</text></g>
-            <g id="arrow" style="display:none"><polygon points="250,100 288,250 261,250 261,400 239,400 239,250 212,250" fill="#4fc3f7"/></g>
-            <circle cx="250" cy="250" r="14" fill="#112740" stroke="#4fc3f7" stroke-width="5"/>
+            <g id="arrow" style="display:none"><polygon id="windPoly" points="250,100 288,250 261,250 261,400 239,400 239,250 212,250" fill="#4fc3f7"/></g>
+            <circle id="windHub" cx="250" cy="250" r="14" fill="#112740" stroke="#4fc3f7" stroke-width="5"/>
           </svg>
           <div>
             <div><div class="wlabel" id="meanLabel"></div><div class="wrow"><span class="wval big tab" id="mean" style="color:#4fc3f7">-</span><span class="wunit unit">m/s</span></div></div>
@@ -127,10 +126,11 @@
         <div class="chead" id="curHead"></div>
         <div class="csub" id="curSub">&nbsp;</div>
         <div class="curbody">
-          <svg viewBox="0 0 500 500" width="240" height="240" role="img" aria-label="Strömriktning">
-            <circle cx="250" cy="250" r="190" fill="none" stroke="#2a4058" stroke-width="8"/>
-            <g id="curArrow" style="display:none"><polygon points="250,70 300,250 268,250 268,430 232,430 232,250 200,250" fill="#4dd0c4"/></g>
-            <circle cx="250" cy="250" r="16" fill="#112740" stroke="#4dd0c4" stroke-width="6"/>
+          <svg viewBox="0 0 500 500" width="340" height="340" role="img" aria-label="Strömriktning">
+            <circle cx="250" cy="250" r="170" fill="none" stroke="#2a4058" stroke-width="6"/>
+            <g stroke="#8fa3b8" stroke-width="8" stroke-linecap="round"><line x1="250" y1="80" x2="250" y2="112"/><line x1="420" y1="250" x2="388" y2="250"/><line x1="250" y1="420" x2="250" y2="388"/><line x1="80" y1="250" x2="112" y2="250"/></g>
+            <g id="curArrow" style="display:none"><polygon id="curPoly" points="250,100 288,250 261,250 261,400 239,400 239,250 212,250" fill="#4dd0c4"/></g>
+            <circle id="curHub" cx="250" cy="250" r="14" fill="#112740" stroke="#4dd0c4" stroke-width="5"/>
           </svg>
           <div><div class="wrow"><span class="wval big tab" id="curVal" style="color:#4dd0c4">-</span><span class="wunit unit" id="curUnit">m/s</span></div></div>
         </div>
@@ -162,11 +162,11 @@
     lat: 55.605, lon: 13.0,       // Malmö, used for sunrise / sunset
     vivaStation: 68,
     currentStation: 91,           // surface current (Viva)
-    currentArrowOffset: 0,        // Malmö Hamn
+    currentArrowOffset: 0,              // Malmö Hamn
     smhiStation: 52350,           // Malmö A
     vivaMs: 30 * 1000,            // wind refresh
     smhiMs: 5 * 60 * 1000,        // air temperature refresh
-    arrowOffset: 180,             // use 180 to flip the arrow (wind blows from <-> towards the heading)
+    arrowOffset: 0,               // use 180 to flip the arrow (wind blows from <-> towards the heading)
     // Same order as the Viva meters: wind first, current second. Colour scales copied from dmi.dk (top = highest value).
     maps: [
       { layer: 'wind_eu', unit: 'm/s', scale: [['rgb(92,0,51)', '50'], ['rgb(128,0,0)', '32'], ['rgb(204,31,31)', '28'], ['rgb(230,57,57)', '26'], ['rgb(255,82,82)', '24'], ['rgb(255,142,82)', '22'], ['rgb(255,178,0)', '20'], ['rgb(255,217,0)', '18'], ['rgb(255,236,127)', '16'], ['rgb(255,245,191)', '14'], ['rgb(0,143,233)', '12'], ['rgb(61,171,238)', '10'], ['rgb(109,191,242)', '8'], ['rgb(22,225,204)', '6'], ['rgb(125,238,226)', '4'], ['rgb(158,242,233)', '2'], ['rgb(220,250,247)', '']] },
@@ -175,7 +175,14 @@
     dmi: {
       baseUrl: 'https://www.dmi.dk/ZoombareKort/map', srs: 'EPSG:3575', size: 512,
       bbox: [147460.9375, -3808593.75, 229492.1875, -3726562.5],   // square, 82 x 82 km
-      frameCount: 5, frameMs: 1500, firstFrameMs: 3000, checkMs: 30 * 1000
+      frameCount: 5,
+      frameMs: 2500,              // display time per later hour
+      firstFrameMs: 5000,         // display time of the current hour (pause before the loop continues)
+      hourDelayMs: 30 * 1000,     // wait this long after the top of the hour before fetching new images
+      retryDelaysMs: [5000, 15000, 30000],   // retry delays for a failed image, then retryEveryMs
+      retryEveryMs: 60 * 1000,
+      maxAttempts: 12,            // give up on an image after this many tries (until the next hour)
+      checkMs: 10 * 1000
     }
   };
 
@@ -289,6 +296,17 @@
     var m = /-?\d+(?:[.,]\d+)?/.exec(String(v));
     return m ? parseFloat(m[0].replace(',', '.')) : null;
   }
+  // Colour of a value according to the forecast scale of a map layer (each swatch applies from its label upwards)
+  function scaleColor(layer, v) {
+    var sc = null, i;
+    for (i = 0; i < CONFIG.maps.length; i++) if (CONFIG.maps[i].layer === layer) sc = CONFIG.maps[i].scale;
+    if (!sc || v === null) return null;
+    for (i = 0; i < sc.length; i++) {
+      if (sc[i][1] !== '' && v >= parseFloat(sc[i][1].replace(',', '.'))) return sc[i][0];
+    }
+    return sc[sc.length - 1][0];
+  }
+  function paint(id, color) { var e = $(id); if (e && color) e.style.color = color; }
   function loadViva() {
     var url = 'https://services.viva.sjofartsverket.se/output/vivaoutputservice.svc/ViVaStationWithDirection/' + CONFIG.vivaStation;
     getJson(url, function (j) {
@@ -298,6 +316,9 @@
       var mean = v('Medelvind'), gust = v('Byvind'), water = v('Vattentemp');
       $('mean').textContent = mean === null ? '-' : dec1(mean);
       $('gust').textContent = gust === null ? '-' : dec1(gust);
+      paint('mean', scaleColor('wind_eu', mean)); paint('gust', scaleColor('wind_eu', gust));
+      var wc = scaleColor('wind_eu', mean);
+      if (wc) { $('windPoly').setAttribute('fill', wc); $('windHub').setAttribute('stroke', wc); }
       if (water !== null) $('water').textContent = dec1(water);
       var deg = by.Medelvind ? num(by.Medelvind.Heading) : null;
       if (deg === null) deg = v('Vindriktning');
@@ -327,6 +348,9 @@
       var v = num(speed.Value);
       $('curVal').textContent = v === null ? '-' : dec1(v);
       if (speed.Unit) $('curUnit').textContent = speed.Unit;
+      var cc = scaleColor('current_eu', v);
+      paint('curVal', cc);
+      if (cc) { $('curPoly').setAttribute('fill', cc); $('curHub').setAttribute('stroke', cc); }
       var deg = dir ? num(dir.Value) : null;
       if (deg === null) deg = num(speed.Heading);
       var a = $('curArrow');
@@ -348,80 +372,110 @@
   function refreshSmhi() { loadSmhi('latest-hour'); }
   refreshSmhi(); setInterval(refreshSmhi, CONFIG.smhiMs);
 
-  // ---- DMI map loops --------------------------------------------------------------
-  function startMap(box, layer, conf) {
-    if (conf && conf.scale) {
-      var lg = document.createElement('div'), h = '<div class="mlunit">' + conf.unit + '</div>';
-      lg.className = 'mlegend';
-      for (var q = 0; q < conf.scale.length; q++) h += '<div class="mlrow"><span class="mlsw" style="background:' + conf.scale[q][0] + '"></span><span class="mltx">' + conf.scale[q][1] + '</span></div>';
-      lg.innerHTML = h; box.appendChild(lg);
+  // ---- DMI map loops (both maps are played in step) ---------------------------------
+  // A time step is shown only when the image for that hour has loaded in BOTH maps, so the maps never show different times.
+  function startMaps(boxes, confs) {
+    var D = CONFIG.dmi, maps = [], baseHour = 0, shown = -1, loopT = null, retryT = null, gen = 0, n = boxes.length, m, i;
+    for (m = 0; m < n; m++) {
+      var box = boxes[m], conf = confs[m], info = box.children[0];
+      if (conf.scale) {
+        var lg = document.createElement('div'), h = '<div class="mlunit">' + conf.unit + '</div>';
+        lg.className = 'mlegend';
+        for (var q = 0; q < conf.scale.length; q++) h += '<div class="mlrow"><span class="mlsw" style="background:' + conf.scale[q][0] + '"></span><span class="mltx">' + conf.scale[q][1] + '</span></div>';
+        lg.innerHTML = h; box.appendChild(lg);
+      }
+      box.children[1].textContent = TEXT.source;
+      info.children[0].textContent = TEXT.layers[conf.layer] || conf.layer;
+      maps.push({ box: box, layer: conf.layer, clock: info.children[1], dots: info.children[2], status: info.children[3], frames: [] });
     }
-    var D = CONFIG.dmi, info = box.children[0];
-    var titleEl = info.children[0], clockEl = info.children[1], dotsEl = info.children[2], statusEl = info.children[3];
-    box.children[1].textContent = TEXT.source;
-    titleEl.textContent = TEXT.layers[layer] || layer;
-    var frames = [], baseHour = 0, shown = -1, loopT = null, retryT = null;
-
     function utcHour() { var d = new Date(); d.setUTCMinutes(0, 0, 0); return d.getTime(); }
     function iso(ms) { return new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z'); }
-    function imgUrl(t) {
+    function imgUrl(layer, t, attempt) {
       return D.baseUrl + '?REQUEST=GetMap&SERVICE=WMS&VERSION=1.1.1&FORMAT=image%2Fpng&TIME=' + encodeURIComponent(iso(t)) + '&STYLES='
         + '&LAYERS=' + encodeURIComponent(layer) + '&WIDTH=' + D.size + '&HEIGHT=' + D.size + '&SRS=' + encodeURIComponent(D.srs)
-        + '&BBOX=' + encodeURIComponent(D.bbox.join(',')) + '&_=' + Math.floor(Date.now() / 3600000);
+        + '&BBOX=' + encodeURIComponent(D.bbox.join(',')) + '&_=' + Math.floor(Date.now() / 3600000) + (attempt ? 'r' + attempt : '');
+    }
+    // state of time step i: 'ok' (loaded everywhere), 'failed' (failed in any map) or 'loading'
+    function stepState(i) {
+      var loading = false, k;
+      for (k = 0; k < n; k++) { var s = maps[k].frames[i].state; if (s === 'failed') return 'failed'; if (s === 'loading') loading = true; }
+      return loading ? 'loading' : 'ok';
     }
     function renderDots() {
-      dotsEl.innerHTML = '';
-      for (var i = 0; i < frames.length; i++) {
-        var d = document.createElement('span');
-        d.className = 'dot' + (frames[i].state === 'failed' ? ' missing' : '') + (i === shown ? ' active' : '');
-        dotsEl.appendChild(d);
+      for (var k = 0; k < n; k++) {
+        maps[k].dots.innerHTML = '';
+        for (var i = 0; i < D.frameCount; i++) {
+          var d = document.createElement('span');
+          d.className = 'dot' + (stepState(i) === 'failed' ? ' missing' : '') + (i === shown ? ' active' : '');
+          maps[k].dots.appendChild(d);
+        }
       }
     }
     function show(i) {
       shown = i;
-      for (var k = 0; k < frames.length; k++) frames[k].img.style.display = (k === i) ? 'block' : 'none';
-      clockEl.textContent = pad(new Date(frames[i].time).getHours()) + ':00';
+      for (var k = 0; k < n; k++) {
+        for (var f = 0; f < D.frameCount; f++) maps[k].frames[f].img.style.display = (f === i) ? 'block' : 'none';
+        maps[k].clock.textContent = pad(new Date(maps[k].frames[i].time).getHours()) + ':00';
+      }
       renderDots();
     }
+    function setStatus(t) { for (var k = 0; k < n; k++) maps[k].status.textContent = t; }
     function build() {
       clearTimeout(loopT); clearTimeout(retryT);
-      var old = box.querySelectorAll('img.mapimg');
-      for (var q = 0; q < old.length; q++) box.removeChild(old[q]);
-      frames = []; shown = -1; baseHour = utcHour();
-      for (var i = 0; i < D.frameCount; i++) {
-        (function (time) {
-          var img = document.createElement('img'), fr = { time: time, img: img, state: 'loading' };
-          img.onload = function () { fr.state = 'ok'; };
-          img.onerror = function () { fr.state = 'failed'; };
-          img.alt = ''; img.className = 'mapimg'; img.referrerPolicy = 'no-referrer';
-          box.insertBefore(img, box.firstChild);
-          img.src = imgUrl(time);
-          frames.push(fr);
-        })(baseHour + i * 3600000);
+      gen++; shown = -1; baseHour = utcHour();
+      for (var k = 0; k < n; k++) {
+        var old = maps[k].box.querySelectorAll('img.mapimg');
+        for (var q = 0; q < old.length; q++) maps[k].box.removeChild(old[q]);
+        maps[k].frames = [];
+        for (var i = 0; i < D.frameCount; i++) {
+          (function (mp, time) {
+            var img = document.createElement('img'), fr = { time: time, img: img, state: 'loading', attempts: 1 }, myGen = gen;
+            img.onload = function () { fr.state = 'ok'; };
+            img.onerror = function () {
+              fr.state = 'failed';
+              // Try again later (a new address each time so the browser does not reuse the failed answer)
+              if (fr.attempts >= D.maxAttempts) return;
+              var delay = fr.attempts <= D.retryDelaysMs.length ? D.retryDelaysMs[fr.attempts - 1] : D.retryEveryMs;
+              setTimeout(function () {
+                if (myGen !== gen) return;      // a new hour has started
+                fr.attempts++;
+                img.src = imgUrl(mp.layer, time, fr.attempts);
+              }, delay);
+            };
+            img.alt = ''; img.className = 'mapimg'; img.referrerPolicy = 'no-referrer';
+            mp.box.insertBefore(img, mp.box.firstChild);
+            img.src = imgUrl(mp.layer, time, 0);
+            mp.frames.push(fr);
+          })(maps[k], baseHour + i * 3600000);
+        }
       }
       renderDots(); step();
     }
     function step() {
       var loading = 0, ok = [], i;
-      for (i = 0; i < frames.length; i++) { if (frames[i].state === 'loading') loading++; else if (frames[i].state === 'ok') ok.push(i); }
+      for (i = 0; i < D.frameCount; i++) { var st = stepState(i); if (st === 'loading') loading++; else if (st === 'ok') ok.push(i); }
       if (!ok.length) {
-        if (loading) { statusEl.textContent = TEXT.loading; loopT = setTimeout(step, 700); return; }
-        statusEl.textContent = TEXT.loadFailed; clockEl.textContent = '–';
-        retryT = setTimeout(build, 60000); return;
+        if (loading) { setStatus(TEXT.loading); loopT = setTimeout(step, 700); return; }
+        setStatus(TEXT.loadFailed); for (var k = 0; k < n; k++) maps[k].clock.textContent = '–';
+        // Retries are running; keep checking. If every image has used up its attempts, start over after a minute.
+        var exhausted = true;
+        for (var mi = 0; mi < n; mi++) for (var fi = 0; fi < D.frameCount; fi++) if (maps[mi].frames[fi].attempts < D.maxAttempts) exhausted = false;
+        if (exhausted) retryT = setTimeout(build, 60000); else loopT = setTimeout(step, 2000);
+        return;
       }
-      var missing = frames.length - ok.length - loading;
-      statusEl.textContent = missing > 0 ? TEXT.missingFrames(missing, frames.length) : '';
+      var missing = D.frameCount - ok.length - loading;
+      setStatus(missing > 0 ? TEXT.missingFrames(missing, D.frameCount) : '');
       var next = -1;
-      for (i = 1; i <= frames.length; i++) { var c = (shown + i + frames.length) % frames.length; if (frames[c].state === 'ok') { next = c; break; } }
+      for (i = 1; i <= D.frameCount; i++) { var c = (shown + i + D.frameCount) % D.frameCount; if (stepState(c) === 'ok') { next = c; break; } }
       show(next);
       loopT = setTimeout(step, next === ok[0] ? D.firstFrameMs : D.frameMs);
     }
-    setInterval(function () { if (utcHour() !== baseHour) build(); }, D.checkMs);
+    // New hour: wait a little so the server has had time to publish
+    setInterval(function () { if (utcHour() !== baseHour && Date.now() - utcHour() >= D.hourDelayMs) build(); }, D.checkMs);
     build();
   }
   function mapConf(i) { var c = CONFIG.maps[i], l = param('layer' + (i + 1)); return l ? { layer: l } : c; }
-  startMap($('map1'), mapConf(0).layer, mapConf(0));
-  startMap($('map2'), mapConf(1).layer, mapConf(1));
+  startMaps([$('map1'), $('map2')], [mapConf(0), mapConf(1)]);
 })();
 </script>
 </body>
