@@ -35,7 +35,12 @@
   .maps { display: flex; flex: none; margin-bottom: 60px; }
   .mapbox { position: relative; width: 1350px; height: 1350px; flex: none; background: #1d4468; border: 1px solid #2a4058; border-radius: 28px; overflow: hidden; }
   .mapbox + .mapbox { margin-left: 60px; }
-  .mapbox img.mapimg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; }
+  .mapbox img.mapimg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; z-index: 2; }
+  .mapbox img.l-bg { z-index: 1; }
+  .mapbox img.l-dir { z-index: 3; }
+  .mapbox img.l-land { z-index: 4; }
+  .mapbox img.l-top { z-index: 5; }
+  .info, .msource, .mlegend, .mmark, .mnotice { z-index: 10; }
   .info { position: absolute; top: 40px; right: 40px; text-align: right; background: rgba(11,26,43,.78); padding: 22px 36px 26px; border-radius: 20px; }
   .mtitle { font-size: 46px; color: #a9bacb; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; }
   .mclock { font-size: 133px; font-weight: 700; line-height: 1.05; color: #4fc3f7; font-variant-numeric: tabular-nums; }
@@ -54,20 +59,31 @@
   .mltx { font-size: 28px; color: #f2f6fa; line-height: 1; min-width: 52px; }
   .mmark { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: #ff3b6b; border: 4px solid #fff; display: none; }
   .mdot { display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: #ff3b6b; border: 3px solid #fff; vertical-align: middle; margin-right: 14px; flex: none; }
-  .cfootrow { display: flex; justify-content: space-between; align-items: center; }
+  .cfootrow { display: flex; justify-content: space-between; align-items: center; min-height: 42px; gap: 28px; }
   .cmark { font-size: 32px; color: #a9bacb; display: flex; align-items: center; white-space: nowrap; }
   .mnotice { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); padding: 0 80px; text-align: center; font-size: 50px; color: #a9bacb; white-space: pre-line; }
 
   .bottom { flex: 1; min-height: 0; display: flex; }
-  #windCard { width: 1150px; flex: none; padding: 36px 56px; display: flex; flex-direction: column; margin-right: 60px; }
+  #windCard { width: 1070px; flex: none; padding: 36px 96px; display: flex; flex-direction: column; margin-right: 60px; }
   .windbody { flex: 1; display: flex; align-items: center; min-height: 0; }
   .windbody > svg { flex: none; margin-right: 30px; }
   .wlabel { font-size: 40px; color: #a9bacb; }
   .wrow { display: flex; align-items: flex-start; }
   .wval { font-size: 135px; }
   .wunit { font-size: 44px; margin: 10px 0 0 12px; }
-  #tempCard { flex: 1; min-width: 0; padding: 36px 48px; display: flex; flex-direction: column; }
-  #curCard { width: 800px; flex: none; padding: 36px 48px; display: flex; flex-direction: column; margin-right: 60px; }
+  #tempCard { flex: 1; min-width: 0; padding: 36px 96px; display: flex; flex-direction: column; }
+  .rows { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .mrow + .mrow { margin-top: 14px; padding-top: 14px; border-top: 1px solid #2a4058; }
+  .rtitle { white-space: nowrap; font-size: 30px; color: #a9bacb; line-height: 1.2; margin-bottom: 2px; }
+  .rbody { display: flex; align-items: center; }
+  .mrow { display: flex; align-items: center; }
+  .rcomp { flex: none; margin-left: 36px; }
+  .rblock { margin-right: 44px; }
+  .rlabel { font-size: 32px; color: #a9bacb; line-height: 1.1; }
+  .rrow { display: flex; align-items: flex-start; }
+  .rval { font-size: 110px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .runit { font-size: 38px; line-height: 1; color: #a9bacb; margin: 8px 0 0 10px; }
+  #curCard { width: 861px; flex: none; padding: 36px 96px; display: flex; flex-direction: column; margin-right: 60px; }
   .chead { font-size: 40px; color: #a9bacb; letter-spacing: .04em; text-transform: uppercase; line-height: 1.2; }
   .csub { font-size: 36px; color: #a9bacb; line-height: 1.2; margin-top: 4px; }
   .cbody { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -111,37 +127,17 @@
     </div>
     <div class="bottom">
       <div class="card" id="windCard">
-        <div class="chead">Vind</div><div class="csub" id="windTitle">&nbsp;</div>
-        <div class="windbody">
-          <svg viewBox="0 0 500 500" width="340" height="340" role="img" aria-label="Vindriktning">
-            <circle cx="250" cy="250" r="170" fill="none" stroke="#2a4058" stroke-width="6"/>
-            <g stroke="#8fa3b8" stroke-width="8" stroke-linecap="round"><line x1="250" y1="80" x2="250" y2="112"/><line x1="420" y1="250" x2="388" y2="250"/><line x1="250" y1="420" x2="250" y2="388"/><line x1="80" y1="250" x2="112" y2="250"/></g>
-            <g id="arrow" style="display:none"><polygon id="windPoly" points="250,100 288,250 261,250 261,400 239,400 239,250 212,250" fill="#4fc3f7"/></g>
-            <circle id="windHub" cx="250" cy="250" r="14" fill="#112740" stroke="#4fc3f7" stroke-width="5"/>
-          </svg>
-          <div>
-            <div><div class="wlabel" id="meanLabel"></div><div class="wrow"><span class="wval big tab" id="mean" style="color:#4fc3f7">-</span><span class="wunit unit">m/s</span></div></div>
-            <div style="margin-top:24px"><div class="wlabel" id="gustLabel"></div><div class="wrow"><span class="wval big tab" id="gust" style="color:#ffb74d">-</span><span class="wunit unit">m/s</span></div></div>
-          </div>
-        </div>
+        <div class="chead" id="windHead">Vind</div>
+        <div class="rows" id="windRows"></div>
         <div class="cfootrow"><div class="cfoot" id="windSource"></div><div class="cmark"><span class="mdot"></span><span class="markText"></span></div></div>
       </div>
       <div class="card" id="curCard">
         <div class="chead" id="curHead"></div>
-        <div class="csub" id="curSub">&nbsp;</div>
-        <div class="curbody">
-          <svg viewBox="0 0 500 500" width="340" height="340" role="img" aria-label="Strömriktning">
-            <circle cx="250" cy="250" r="170" fill="none" stroke="#2a4058" stroke-width="6"/>
-            <g stroke="#8fa3b8" stroke-width="8" stroke-linecap="round"><line x1="250" y1="80" x2="250" y2="112"/><line x1="420" y1="250" x2="388" y2="250"/><line x1="250" y1="420" x2="250" y2="388"/><line x1="80" y1="250" x2="112" y2="250"/></g>
-            <g id="curArrow" style="display:none"><polygon id="curPoly" points="250,100 288,250 261,250 261,400 239,400 239,250 212,250" fill="#4dd0c4"/></g>
-            <circle id="curHub" cx="250" cy="250" r="14" fill="#112740" stroke="#4dd0c4" stroke-width="5"/>
-          </svg>
-          <div><div class="wrow"><span class="wval big tab" id="curVal" style="color:#4dd0c4">-</span><span class="wunit unit" id="curUnit">m/s</span></div></div>
-        </div>
+        <div class="rows" id="curRows"></div>
         <div class="cfootrow"><div class="cfoot" id="curSource"></div><div class="cmark"><span class="mdot"></span><span class="markText"></span></div></div>
       </div>
       <div class="card" id="tempCard">
-        <div class="chead" id="tempHead"></div><div class="csub" id="tempSub"></div>
+        <div class="chead" id="tempHead"></div><div class="csub" id="tempSub" style="display:none"></div>
         <div class="cbody">
         <div class="trow">
           <svg viewBox="0 0 64 64" width="120" height="120" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><g stroke="#ffd54f"><circle cx="22" cy="22" r="7"/><line x1="10" y1="22" x2="5" y2="22"/><line x1="13.5" y1="13.5" x2="10" y2="10"/><line x1="22" y1="10" x2="22" y2="5"/><line x1="30.5" y1="13.5" x2="34" y2="10"/><line x1="13.5" y1="30.5" x2="10" y2="34"/></g><path d="M20 50h26a9 9 0 0 0 1-17.9 13 13 0 0 0-25-2A10 10 0 0 0 20 50Z" fill="#112740" stroke="#a9bacb"/></svg>
@@ -152,7 +148,7 @@
           <div><div class="wlabel" id="waterLabel"></div><div class="wrow"><span class="tval big tab" id="water" style="color:#4dd0c4">-</span><span class="tunit unit">°C</span></div></div>
         </div>
         </div>
-        <div class="cfoot" id="tempSource"></div>
+        <div class="cfootrow"><div class="cfoot" id="tempSource"></div></div>
       </div>
     </div>
   </div>
@@ -164,17 +160,57 @@
   var CONFIG = {
     calendarUrl: '',              // Teamup embed URL (or use ?cal=<url-encoded address>)
     lat: 55.605, lon: 13.0,       // Malmö, used for sunrise / sunset
-    vivaStation: 68,
-    currentStation: 91,           // surface current (Viva)
     currentArrowOffset: 0,              // Malmö Hamn
     smhiStation: 52350,           // Malmö A
     vivaMs: 30 * 1000,            // wind refresh
     smhiMs: 5 * 60 * 1000,        // air temperature refresh
     arrowOffset: 180,             // wind arrow turned 180 degrees               // use 180 to flip the arrow (wind blows from <-> towards the heading)
-    // Station positions shown as dots on the maps (decimal degrees). Replaced by the position Viva reports, when it reports one.
-    stations: {
-      wind_eu: { lat: 55.62583, lon: 12.98444 },     // Malmö Hamn (Viva 68): N 55°37'33" E 12°59'4"
-      current_eu: { lat: 55.56111, lon: 12.80944 }     // Flinten 16 (Viva 91): N 55°33'40" E 12°48'34"
+    // Meters (Viva stations): one row each in the panels, and one dot each on the maps. Positions in decimal degrees.
+    // The position reported by Viva replaces these, when Viva reports one.
+    meters: {
+      wind_eu: [
+        { id: 68,  name: 'Malmö Hamn', lat: 55.62583, lon: 12.98444, water: true },    // N 55°37'33" E 12°59'4"
+        { id: 111, name: 'Flinten SW', lat: 55.51833, lon: 12.74472 }                  // N 55°31'6" E 12°44'41"
+      ],
+      current_eu: [
+        { id: 227, name: 'Malmö Oljehamn Yttre', lat: 55.66556, lon: 12.97028 },       // N 55°39'56" E 12°58'13"
+        { id: 91,  name: 'Flinten 16', lat: 55.56111, lon: 12.80944 }                  // N 55°33'40" E 12°48'34"
+      ]
+    },
+    // FCOO forecasts, shown in turns with DMI in both maps (same ground area as the DMI maps)
+    fcoo: {
+      enabled: true,
+      bbox: [1359285.32, 7421942.05, 1504717.30, 7567374.02],   // EPSG:3857, 145 x 145 km (= 82 km on the ground)
+      loopsPerSource: 1,                   // number of full loops per source before switching
+      // Colour scales (top = highest value), from FCOO's colour tables
+      layers: {
+        wind_eu: { unit: 'm/s', scale: [
+          ['rgb(102,0,108)', '29'],
+          ['rgb(170,25,108)', '21'],
+          ['rgb(229,25,25)', '17'],
+          ['rgb(255,102,38)', '14'],
+          ['rgb(255,178,76)', '12'],
+          ['rgb(255,242,76)', '10'],
+          ['rgb(51,165,82)', '8'],
+          ['rgb(121,197,121)', '6'],
+          ['rgb(51,133,191)', '4'],
+          ['rgb(159,204,229)', '2'],
+          ['rgb(255,255,255)', '0']
+        ] },
+        current_eu: { unit: 'knop', scale: [
+          ['rgb(70,0,25)', '2,5'],
+          ['rgb(14,12,31)', '2,25'],
+          ['rgb(165,25,38)', '2'],
+          ['rgb(216,51,44)', '1,75'],
+          ['rgb(248,127,44)', '1,5'],
+          ['rgb(255,191,44)', '1,25'],
+          ['rgb(255,255,63)', '1'],
+          ['rgb(108,191,108)', '0,75'],
+          ['rgb(153,216,146)', '0,5'],
+          ['rgb(197,229,191)', '0,25'],
+          ['rgb(248,255,248)', '0']
+        ] }
+      }
     },
     // Same order as the Viva meters: wind first, current second. Colour scales copied from dmi.dk (top = highest value).
     maps: [
@@ -198,13 +234,13 @@
   // Text shown on screen (Swedish)
   var TEXT = {
     layers: { current_eu: 'Havsström', wind_eu: 'Vind' },
-    source: 'Källa: DMI', loading: 'Hämtar kartor…', loadFailed: 'Kunde inte hämta kartan från DMI',
+    source: 'Källa: DMI', sourceFcoo: 'Källa: FCOO', loading: 'Hämtar kartor…', loadFailed: 'Kunde inte hämta kartan från DMI',
     missingFrames: function (m, t) { return m + ' av ' + t + ' tider saknas'; },
     sunrise: 'Soluppgång', sunset: 'Solnedgång',
-    mean: 'Medelvind', gust: 'Byvind', air: 'Luft', water: 'Vatten',
+    mean: 'Medelvind', speed: 'Hastighet', gust: 'Byvind', air: 'Luft', water: 'Vatten',
     station: 'Malmö Hamn', measured: 'mätning', stationMark: 'Mätarens plats',
-    current: 'Ström, yta', currentStation: 'Flinten 16', tempHead: 'Temperatur', tempSub: 'Malmö',
-    windSource: 'Källa: Sjöfartsverket (Viva)', curSource: 'Källa: Sjöfartsverket (Viva)',
+    current: 'Ström, yta', currentStation: 'Flinten 16', tempHead: 'Temperatur · Malmö', tempSub: '',
+    windSource: 'Källa: Sjöfartsverket', curSource: 'Källa: Sjöfartsverket',
     tempSource: 'Källa: SMHI, Sjöfartsverket',
     noCalendar: 'Ingen kalender angiven.\nLägg till ?cal=<adress till Teamup-kalendern>',
     days: ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'],
@@ -229,7 +265,7 @@
     x.onerror = x.ontimeout = fail;
     x.send();
   }
-  window.onerror = function (m) { var e = $('windTitle'); if (e) e.textContent = 'Fel: ' + m; };
+  window.onerror = function (m) { var e = $('windHead'); if (e) e.textContent = 'Fel: ' + m; };
 
   // ---- Scale the 4K design to the screen ---------------------------------
   var stage = $('stage');
@@ -243,10 +279,8 @@
 
   // ---- Static texts -----------------------------------------------------------
   $('sunriseLabel').textContent = TEXT.sunrise; $('sunsetLabel').textContent = TEXT.sunset;
-  $('meanLabel').textContent = TEXT.mean; $('gustLabel').textContent = TEXT.gust;
   $('airLabel').textContent = TEXT.air; $('waterLabel').textContent = TEXT.water;
-  $('windTitle').textContent = TEXT.station;
-  $('curHead').textContent = TEXT.current; $('curSub').textContent = TEXT.currentStation;
+  $('curHead').textContent = TEXT.current;
   $('tempHead').textContent = TEXT.tempHead; $('tempSub').textContent = TEXT.tempSub;
   var mt = document.getElementsByClassName('markText'); for (var z = 0; z < mt.length; z++) mt[z].textContent = TEXT.stationMark;
   $('windSource').textContent = TEXT.windSource; $('curSource').textContent = TEXT.curSource; $('tempSource').textContent = TEXT.tempSource;
@@ -314,18 +348,25 @@
     var rho = a * Math.sqrt(q(Math.PI / 2) - q(lat * rad)), dl = (lon - 10) * rad;
     return { x: rho * Math.sin(dl), y: -rho * Math.cos(dl) };
   }
-  var markers = {};   // layer -> dot element
+  function projectMercator(lat, lon) {
+    var a = 6378137, rad = Math.PI / 180;
+    return { x: a * lon * rad, y: a * Math.log(Math.tan(Math.PI / 4 + lat * rad / 2)) };
+  }
+  var markers = {};   // layer -> [dot element per meter]
+  var activeSource = {};   // layer -> 'dmi' | 'fcoo'
   function placeMarker(layer) {
-    var el = markers[layer], st = CONFIG.stations[layer], b = CONFIG.dmi.bbox;
-    if (!el || !st) return;
-    var pt = projectLaea(st.lat, st.lon), fx = (pt.x - b[0]) / (b[2] - b[0]), fy = (b[3] - pt.y) / (b[3] - b[1]);
-    if (fx < 0 || fx > 1 || fy < 0 || fy > 1) { el.style.display = 'none'; return; }
-    el.style.left = (fx * 100) + '%'; el.style.top = (fy * 100) + '%'; el.style.display = 'block';
+    var els = markers[layer] || [], ms = CONFIG.meters[layer] || [], fc = activeSource[layer] === 'fcoo', b = fc ? CONFIG.fcoo.bbox : CONFIG.dmi.bbox;
+    for (var k = 0; k < els.length; k++) {
+      var el = els[k], st = ms[k];
+      var pt = fc ? projectMercator(st.lat, st.lon) : projectLaea(st.lat, st.lon), fx = (pt.x - b[0]) / (b[2] - b[0]), fy = (b[3] - pt.y) / (b[3] - b[1]);
+      if (fx < 0 || fx > 1 || fy < 0 || fy > 1) { el.style.display = 'none'; continue; }
+      el.style.left = (fx * 100) + '%'; el.style.top = (fy * 100) + '%'; el.style.display = 'block';
+    }
   }
   // Use the position reported by Viva when the answer contains one
-  function useVivaPosition(layer, r) {
+  function useVivaPosition(layer, m, r) {
     var lat = num(r.Latitude !== undefined ? r.Latitude : r.Lat), lon = num(r.Longitude !== undefined ? r.Longitude : (r.Lon !== undefined ? r.Lon : r.Long));
-    if (lat !== null && lon !== null && lat > 50 && lat < 65 && lon > 5 && lon < 20) { CONFIG.stations[layer] = { lat: lat, lon: lon }; placeMarker(layer); }
+    if (lat !== null && lon !== null && lat > 50 && lat < 65 && lon > 5 && lon < 20) { m.lat = lat; m.lon = lon; placeMarker(layer); }
   }
   // Colour of a value according to the forecast scale of a map layer (each swatch applies from its label upwards)
   function scaleColor(layer, v) {
@@ -337,60 +378,97 @@
     }
     return sc[sc.length - 1][0];
   }
-  function paint(id, color) { var e = $(id); if (e && color) e.style.color = color; }
-  function loadViva() {
-    var url = 'https://services.viva.sjofartsverket.se/output/vivaoutputservice.svc/ViVaStationWithDirection/' + CONFIG.vivaStation;
-    getJson(url, function (j) {
-      var s = (j.GetSingleStationWithDirectionsAsParametersResult || {}).Samples || [], by = {}, i;
-      useVivaPosition('wind_eu', j.GetSingleStationWithDirectionsAsParametersResult || {});
-      for (i = 0; i < s.length; i++) by[s[i].Name] = s[i];
-      function v(n) { return by[n] ? num(by[n].Value) : null; }
-      var mean = v('Medelvind'), gust = v('Byvind'), water = v('Vattentemp');
-      $('mean').textContent = mean === null ? '-' : dec1(mean);
-      $('gust').textContent = gust === null ? '-' : dec1(gust);
-      paint('mean', scaleColor('wind_eu', mean)); paint('gust', scaleColor('wind_eu', gust));
-      var wc = scaleColor('wind_eu', mean);
-      if (wc) { $('windPoly').setAttribute('fill', wc); $('windHub').setAttribute('stroke', wc); }
-      if (water !== null) $('water').textContent = dec1(water);
-      var deg = by.Medelvind ? num(by.Medelvind.Heading) : null;
-      if (deg === null) deg = v('Vindriktning');
-      if (deg === null && by.Byvind) deg = num(by.Byvind.Heading);
-      var arrow = $('arrow');
-      if (deg !== null) { arrow.setAttribute('transform', 'rotate(' + (deg + CONFIG.arrowOffset) + ' 250 250)'); arrow.style.display = ''; }
-      var up = parseUpdated(by.Medelvind && by.Medelvind.Updated);
-      $('windTitle').textContent = TEXT.station + (up ? ' · ' + TEXT.measured + ' ' + hhmm(up) : '');
-    }, function () { $('windTitle').textContent = TEXT.station + ' · ingen data'; });
+  function paint(el, color) { if (el && color) el.style.color = color; }
+  // ---- Meter rows (Viva) -------------------------------------------------------------
+  function compass(size) {
+    var d = document.createElement('div');
+    d.innerHTML = '<svg viewBox="65 65 370 370" width="' + size + '" height="' + size + '"><circle cx="250" cy="250" r="170" fill="none" stroke="#2a4058" stroke-width="6"/>'
+      + '<g stroke="#8fa3b8" stroke-width="8" stroke-linecap="round"><line x1="250" y1="80" x2="250" y2="112"/><line x1="420" y1="250" x2="388" y2="250"/><line x1="250" y1="420" x2="250" y2="388"/><line x1="80" y1="250" x2="112" y2="250"/></g>'
+      + '<g style="display:none"><polygon points="250,100 288,250 261,250 261,400 239,400 239,250 212,250" fill="#4fc3f7"/></g>'
+      + '<circle cx="250" cy="250" r="14" fill="#112740" stroke="#4fc3f7" stroke-width="5"/></svg>';
+    var svg = d.firstChild;
+    return { svg: svg, arrow: svg.childNodes[2], poly: svg.childNodes[2].firstChild, hub: svg.childNodes[3] };
   }
-  loadViva(); setInterval(loadViva, CONFIG.vivaMs);
-
-  // ---- Surface current (Viva station 91) ---------------------------------------
-  // Sample names for this station are matched loosely: anything containing "ström" (speed) / "riktning" (direction).
-  // Add ?debug=1 to see the sample names the station actually delivers.
-  function loadCurrent() {
-    var url = 'https://services.viva.sjofartsverket.se/output/vivaoutputservice.svc/ViVaStationWithDirection/' + CONFIG.currentStation;
-    getJson(url, function (j) {
-      var r = j.GetSingleStationWithDirectionsAsParametersResult || {}, s = r.Samples || [], speed = null, dir = null, i;
-      useVivaPosition('current_eu', r);
-      if (param('debug')) { var names = []; for (i = 0; i < s.length; i++) names.push(s[i].Name + '=' + s[i].Value + (s[i].Heading != null ? '@' + s[i].Heading : '')); $('curSub').textContent = names.join(' | '); }
-      for (i = 0; i < s.length; i++) {
-        var n = s[i].Name || '';
-        if (/riktning/i.test(n) && /ström/i.test(n)) { if (!dir) dir = s[i]; }
-        else if (/ström/i.test(n) && !speed) speed = s[i];
+  function block(label, color, unit) {
+    var b = document.createElement('div'); b.className = 'rblock';
+    b.innerHTML = '<div class="rlabel"></div><div class="rrow"><span class="rval" style="color:' + color + '">-</span><span class="runit"></span></div>';
+    b.firstChild.textContent = label; b.lastChild.lastChild.textContent = unit;
+    return { el: b, val: b.lastChild.firstChild, unit: b.lastChild.lastChild };
+  }
+  function buildRows(layer, containerId) {
+    var wind = layer === 'wind_eu', ms = CONFIG.meters[layer], box = $(containerId);
+    for (var k = 0; k < ms.length; k++) {
+      var m = ms[k], row = document.createElement('div'), left = document.createElement('div'), t = document.createElement('div'), body = document.createElement('div'), comp = document.createElement('div');
+      row.className = 'mrow'; t.className = 'rtitle'; body.className = 'rbody'; comp.className = 'rcomp'; t.textContent = m.name;
+      m.title = t; m.left = left; m.cp = compass(160); m.comp = comp;
+      if (wind) { m.mean = block(TEXT.mean, '#4fc3f7', 'm/s'); m.gust = block(TEXT.gust, '#ffb74d', 'm/s'); body.appendChild(m.mean.el); body.appendChild(m.gust.el); }
+      else { m.speed = block(TEXT.speed, '#4dd0c4', 'knop'); body.appendChild(m.speed.el); }
+      left.appendChild(t); left.appendChild(body); comp.appendChild(m.cp.svg);
+      row.appendChild(left); row.appendChild(comp); box.appendChild(row);
+    }
+  }
+  // The compass is as tall as the name line plus the values next to it
+  function fitCompasses() {
+    for (var l in CONFIG.meters) { if (!CONFIG.meters.hasOwnProperty(l)) continue;
+      var ms = CONFIG.meters[l], k, w = 0;
+      for (k = 0; k < ms.length; k++) { ms[k].left.style.width = ''; w = Math.max(w, ms[k].left.offsetWidth); }
+      for (k = 0; k < ms.length; k++) {
+        var m = ms[k], h = m.left.offsetHeight;
+        m.left.style.width = w + 'px';      // compasses line up under each other
+        if (h > 0) { m.cp.svg.setAttribute('width', h); m.cp.svg.setAttribute('height', h); }
       }
-      if (!speed) { $('curVal').textContent = '-'; return; }
-      var v = num(speed.Value);
-      $('curVal').textContent = v === null ? '-' : dec1(v);
-      if (speed.Unit) $('curUnit').textContent = speed.Unit;
-      var cc = scaleColor('current_eu', v);
-      paint('curVal', cc);
-      if (cc) { $('curPoly').setAttribute('fill', cc); $('curHub').setAttribute('stroke', cc); }
-      var deg = dir ? num(dir.Value) : null;
-      if (deg === null) deg = num(speed.Heading);
-      var a = $('curArrow');
-      if (deg !== null) { a.setAttribute('transform', 'rotate(' + (deg + CONFIG.currentArrowOffset) + ' 250 250)'); a.style.display = ''; }
-    }, function () { $('curVal').textContent = '-'; });
+    }
   }
-  loadCurrent(); setInterval(loadCurrent, CONFIG.vivaMs);
+  function setArrow(cp, deg, offset, color) {
+    if (deg !== null) { cp.arrow.setAttribute('transform', 'rotate(' + (deg + offset) + ' 250 250)'); cp.arrow.style.display = ''; }
+    if (color) { cp.poly.setAttribute('fill', color); cp.hub.setAttribute('stroke', color); }
+  }
+  function loadMeter(layer, m) {
+    var url = 'https://services.viva.sjofartsverket.se/output/vivaoutputservice.svc/ViVaStationWithDirection/' + m.id;
+    getJson(url, function (j) {
+      var r = j.GetSingleStationWithDirectionsAsParametersResult || {}, s = r.Samples || [], by = {}, i, up = null;
+      useVivaPosition(layer, m, r);
+      for (i = 0; i < s.length; i++) by[s[i].Name] = s[i];
+      if (layer === 'wind_eu') {
+        var v = function (n) { return by[n] ? num(by[n].Value) : null; };
+        var mean = v('Medelvind'), gust = v('Byvind'), water = v('Vattentemp');
+        m.mean.val.textContent = mean === null ? '-' : dec1(mean);
+        m.gust.val.textContent = gust === null ? '-' : dec1(gust);
+        paint(m.mean.val, scaleColor('wind_eu', mean)); paint(m.gust.val, scaleColor('wind_eu', gust));
+        if (m.water && water !== null) $('water').textContent = dec1(water);
+        var deg = by.Medelvind ? num(by.Medelvind.Heading) : null;
+        if (deg === null) deg = v('Vindriktning');
+        if (deg === null && by.Byvind) deg = num(by.Byvind.Heading);
+        setArrow(m.cp, deg, CONFIG.arrowOffset, scaleColor('wind_eu', mean));
+        up = parseUpdated(by.Medelvind && by.Medelvind.Updated);
+      } else {
+        var speed = null, dir = null;
+        if (param('debug')) { var names = []; for (i = 0; i < s.length; i++) names.push(s[i].Name + '=' + s[i].Value); m.title.textContent = names.join(' | '); return; }
+        for (i = 0; i < s.length; i++) {
+          var n = s[i].Name || '';
+          if (/riktning/i.test(n) && /ström/i.test(n)) { if (!dir) dir = s[i]; }
+          else if (/ström/i.test(n) && !speed) speed = s[i];
+        }
+        if (!speed) { m.speed.val.textContent = '-'; return; }
+        var sv = num(speed.Value), cc = scaleColor('current_eu', sv);
+        m.speed.val.textContent = sv === null ? '-' : dec1(sv);
+        if (speed.Unit) m.speed.unit.textContent = speed.Unit;
+        paint(m.speed.val, cc);
+        var cdeg = dir ? num(dir.Value) : null;
+        if (cdeg === null) cdeg = num(speed.Heading);
+        setArrow(m.cp, cdeg, CONFIG.currentArrowOffset, cc);
+        up = parseUpdated(speed.Updated);
+      }
+      fitCompasses();
+      m.title.textContent = m.name + (up ? ' · ' + hhmm(up) : '');
+    }, function () { m.title.textContent = m.name + ' · ingen data'; });
+  }
+  function loadMeters() {
+    for (var l in CONFIG.meters) { if (CONFIG.meters.hasOwnProperty(l)) for (var k = 0; k < CONFIG.meters[l].length; k++) loadMeter(l, CONFIG.meters[l][k]); }
+  }
+  buildRows('wind_eu', 'windRows'); buildRows('current_eu', 'curRows');
+  fitCompasses(); window.onload = fitCompasses; setTimeout(fitCompasses, 1500);
+  loadMeters(); setInterval(loadMeters, CONFIG.vivaMs);
 
   // ---- Air temperature (SMHI) ------------------------------------------------
   function loadSmhi(period) {
@@ -405,35 +483,102 @@
   function refreshSmhi() { loadSmhi('latest-hour'); }
   refreshSmhi(); setInterval(refreshSmhi, CONFIG.smhiMs);
 
-  // ---- DMI map loops (both maps are played in step) ---------------------------------
-  // A time step is shown only when the image for that hour has loaded in BOTH maps, so the maps never show different times.
+  // ---- Map loops (DMI, and FCOO in turns in one of the maps) ----------------------------
+  // All maps are played in step. A time step is shown only when its images have loaded in every map,
+  // so the maps never show different times.
+  function fcoUrl(kind, time, attempt) {
+    var F = CONFIG.fcoo, bb = F.bbox.join(','), r = attempt ? '&r=' + attempt : '';
+    var map = 'https://wms04.fcoo.dk/mapproxy/service?service=WMS&request=GetMap&styles=&format=image%2Fpng&transparent=true&version=1.1.1&width=512&height=512&srs=EPSG%3A3857&bbox=' + bb + r;
+    if (kind === 'bg') return map + '&layers=background-iho_latest&preloadMainLayer=true';
+    if (kind === 'top') return map + '&layers=top-dark_latest';
+    if (kind === 'land') return map.replace('wms04.fcoo.dk', 'wms03.fcoo.dk') + '&layers=land-iho_latest';
+    var t = encodeURIComponent(new Date(time).toISOString());   // e.g. 2026-11-30T19:00:00.000Z
+    var wind = kind.charAt(0) === 'w';
+    var base = wind ? 'https://wms04.fcoo.dk/webmap/v3/data/VNETCDF/DMI/HARMONIE/DMI_NEA_MAPS_v005C.ncv.wms?service=WMS&request=GetMap&version=1.3.0'
+                    : 'https://wms04.fcoo.dk/webmap/v3/data/VNETCDF/FCOO/GETM/nsbalt_nested.velocities.ncv.wms?service=WMS&request=GetMap&version=1.3.0';
+    var cmap = wind ? 'Wind_ms_BGYRP_11colors_1.1' : 'Current_kn_WGYR_11colors';
+    var tail = '&format=image%2Fpng&transparent=TRUE&cmap=' + cmap + '&width=512&height=512&time=' + t + '&crs=EPSG%3A3857&bbox=' + bb + r;
+    if (kind === 'wval') return base + '&layers=windspeed&styles=plot_method%3Dcontourf%3Blegend%3DWind_ms_BGYRP_11colors_1.1' + tail;
+    if (kind === 'wdir') return base + '&layers=UGRD%3AVGRD&styles=plot_method%3Dblack_vector%3Bvector_spacing%3D80%3Bvector_offset%3D20%3Blegend%3DWind_ms_BGYRP_11colors' + tail.replace('cmap=Wind_ms_BGYRP_11colors_1.1', 'cmap=Wind_ms_BGYRP_11colors');
+    var leg = 'legend%3DCurrent_kn_WGYR_11colors';
+    if (kind === 'cval') return base + '&layers=uu_vv_nsbalt%2Cuu_vv_idk&styles=plot_method%3Dcontourf%3B' + leg + '%2Cplot_method%3Dcontourf%3B' + leg + tail;
+    return base + '&layers=uu_nsbalt%3Avv_nsbalt%2Cuu_idk%3Avv_idk&styles=plot_method%3Dblack_vector%3Bvector_color%3D0.1%3B' + leg + '%2Cplot_method%3Dblack_vector%3Bvector_color%3D0.1%3B' + leg + tail;
+  }
+  function dmiUrl(layer, time, attempt) {
+    var D = CONFIG.dmi;
+    return D.baseUrl + '?REQUEST=GetMap&SERVICE=WMS&VERSION=1.1.1&FORMAT=image%2Fpng&TIME=' + encodeURIComponent(new Date(time).toISOString().replace(/\.\d+Z$/, 'Z')) + '&STYLES='
+      + '&LAYERS=' + encodeURIComponent(layer) + '&WIDTH=' + D.size + '&HEIGHT=' + D.size + '&SRS=' + encodeURIComponent(D.srs)
+      + '&BBOX=' + encodeURIComponent(D.bbox.join(',')) + '&_=' + Math.floor(Date.now() / 3600000) + (attempt ? 'r' + attempt : '');
+  }
+
   function startMaps(boxes, confs) {
-    var D = CONFIG.dmi, maps = [], baseHour = 0, shown = -1, loopT = null, retryT = null, gen = 0, n = boxes.length, m, i;
+    var D = CONFIG.dmi, F = CONFIG.fcoo, maps = [], baseHour = 0, shown = -1, loopT = null, retryT = null, gen = 0, loops = 0, n = boxes.length, m;
     for (m = 0; m < n; m++) {
       var box = boxes[m], conf = confs[m], info = box.children[0];
-      if (conf.scale) {
-        var lg = document.createElement('div'), h = '<div class="mlunit">' + conf.unit + '</div>';
-        lg.className = 'mlegend';
-        for (var q = 0; q < conf.scale.length; q++) h += '<div class="mlrow"><span class="mlsw" style="background:' + conf.scale[q][0] + '"></span><span class="mltx">' + conf.scale[q][1] + '</span></div>';
-        lg.innerHTML = h; box.appendChild(lg);
-      }
-      var mk = document.createElement('div'); mk.className = 'mmark'; box.appendChild(mk);
-      markers[conf.layer] = mk; placeMarker(conf.layer);
-      box.children[1].textContent = TEXT.source;
+      markers[conf.layer] = [];
+      var ml = CONFIG.meters[conf.layer] || [];
+      for (var mi = 0; mi < ml.length; mi++) { var mk = document.createElement('div'); mk.className = 'mmark'; box.appendChild(mk); markers[conf.layer].push(mk); }
+      activeSource[conf.layer] = 'dmi'; placeMarker(conf.layer);
       info.children[0].textContent = TEXT.layers[conf.layer] || conf.layer;
-      maps.push({ box: box, layer: conf.layer, clock: info.children[1], dots: info.children[2], status: info.children[3], frames: [] });
+      maps.push({ box: box, layer: conf.layer, conf: conf, srcEl: box.children[1], clock: info.children[1], dots: info.children[2], status: info.children[3],
+                  legend: null, active: 'dmi', hasFcoo: !!(F.enabled && F.layers[conf.layer]), dmi: [], fcoo: [], statics: [] });
     }
     function utcHour() { var d = new Date(); d.setUTCMinutes(0, 0, 0); return d.getTime(); }
-    function iso(ms) { return new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z'); }
-    function imgUrl(layer, t, attempt) {
-      return D.baseUrl + '?REQUEST=GetMap&SERVICE=WMS&VERSION=1.1.1&FORMAT=image%2Fpng&TIME=' + encodeURIComponent(iso(t)) + '&STYLES='
-        + '&LAYERS=' + encodeURIComponent(layer) + '&WIDTH=' + D.size + '&HEIGHT=' + D.size + '&SRS=' + encodeURIComponent(D.srs)
-        + '&BBOX=' + encodeURIComponent(D.bbox.join(',')) + '&_=' + Math.floor(Date.now() / 3600000) + (attempt ? 'r' + attempt : '');
+    // Background and coastlines never change: loaded once, not every hour
+    for (m = 0; m < n; m++) {
+      maps[m].fk = maps[m].layer === 'wind_eu' ? 'w' : 'c';
+      if (maps[m].hasFcoo) {
+        (function (mp) {
+          // Order, bottom to top: strength, direction, land (current map only; the wind map has a full background below), coastlines
+          if (mp.fk === 'c') mp.statics.push(makePart(mp, 'l-land static', function (a) { return fcoUrl('land', 0, a); }, null));
+          else mp.statics.push(makePart(mp, 'l-bg static', function (a) { return fcoUrl('bg', 0, a); }, null));
+          mp.statics.push(makePart(mp, 'l-top static', function (a) { return fcoUrl('top', 0, a); }, null));
+        })(maps[m]);
+      }
+    }
+
+    function setLegend(mp) {
+      if (mp.legend) { mp.box.removeChild(mp.legend); mp.legend = null; }
+      var src = mp.active === 'fcoo' ? F.layers[mp.layer] : mp.conf, sc = src.scale, unit = src.unit;
+      if (!sc || !sc.length) return;
+      var lg = document.createElement('div'), h = '<div class="mlunit">' + unit + '</div>';
+      lg.className = 'mlegend';
+      for (var q = 0; q < sc.length; q++) h += '<div class="mlrow"><span class="mlsw" style="background:' + sc[q][0] + '"></span><span class="mltx">' + sc[q][1] + '</span></div>';
+      lg.innerHTML = h; mp.box.appendChild(lg); mp.legend = lg;
+    }
+    function applySource(mp) {
+      mp.srcEl.textContent = mp.active === 'fcoo' ? TEXT.sourceFcoo : TEXT.source;
+      activeSource[mp.layer] = mp.active; placeMarker(mp.layer); setLegend(mp);
+    }
+
+    // An image with automatic retries
+    function makePart(mp, cls, urlFn, myGen) {
+      var img = document.createElement('img'), part = { img: img, state: 'loading', attempts: 1 };
+      img.alt = ''; img.className = 'mapimg ' + cls; img.referrerPolicy = 'no-referrer';
+      img.onload = function () { part.state = 'ok'; };
+      img.onerror = function () {
+        part.state = 'failed';
+        if (part.attempts >= D.maxAttempts) return;
+        var delay = part.attempts <= D.retryDelaysMs.length ? D.retryDelaysMs[part.attempts - 1] : D.retryEveryMs;
+        setTimeout(function () {
+          if (myGen !== null && myGen !== gen) return;      // a new hour has started (not for the static layers)
+          part.attempts++;
+          img.src = urlFn(part.attempts);
+        }, delay);
+      };
+      mp.box.appendChild(img);
+      img.src = urlFn(0);
+      return part;
+    }
+    function frameState(fr) {
+      var loading = false, i;
+      for (i = 0; i < fr.parts.length; i++) { var st = fr.parts[i].state; if (st === 'failed') return 'failed'; if (st === 'loading') loading = true; }
+      return loading ? 'loading' : 'ok';
     }
     // state of time step i: 'ok' (loaded everywhere), 'failed' (failed in any map) or 'loading'
     function stepState(i) {
       var loading = false, k;
-      for (k = 0; k < n; k++) { var s = maps[k].frames[i].state; if (s === 'failed') return 'failed'; if (s === 'loading') loading = true; }
+      for (k = 0; k < n; k++) { var s2 = frameState(maps[k][maps[k].active][i]); if (s2 === 'failed') return 'failed'; if (s2 === 'loading') loading = true; }
       return loading ? 'loading' : 'ok';
     }
     function renderDots() {
@@ -446,55 +591,51 @@
         }
       }
     }
+    function setDisplay(parts, on) { for (var i = 0; i < parts.length; i++) parts[i].img.style.display = on ? 'block' : 'none'; }
     function show(i) {
       shown = i;
       for (var k = 0; k < n; k++) {
-        for (var f = 0; f < D.frameCount; f++) maps[k].frames[f].img.style.display = (f === i) ? 'block' : 'none';
-        maps[k].clock.textContent = pad(new Date(maps[k].frames[i].time).getHours()) + ':00';
+        var mp = maps[k], keys = ['dmi', 'fcoo'], kk, f;
+        for (kk = 0; kk < 2; kk++) for (f = 0; f < mp[keys[kk]].length; f++) setDisplay(mp[keys[kk]][f].parts, keys[kk] === mp.active && f === i);
+        setDisplay(mp.statics, mp.active === 'fcoo');
+        mp.clock.textContent = pad(new Date(mp[mp.active][i].time).getHours()) + ':00';
       }
       renderDots();
     }
     function setStatus(t) { for (var k = 0; k < n; k++) maps[k].status.textContent = t; }
+
     function build() {
       clearTimeout(loopT); clearTimeout(retryT);
-      gen++; shown = -1; baseHour = utcHour();
+      gen++; shown = -1; loops = 0; baseHour = utcHour();
+      var myGen = gen;
       for (var k = 0; k < n; k++) {
-        var old = maps[k].box.querySelectorAll('img.mapimg');
-        for (var q = 0; q < old.length; q++) maps[k].box.removeChild(old[q]);
-        maps[k].frames = [];
-        for (var i = 0; i < D.frameCount; i++) {
+        var mp = maps[k], old = mp.box.querySelectorAll('img.mapimg:not(.static)'), q, i;
+        for (q = 0; q < old.length; q++) mp.box.removeChild(old[q]);
+        mp.dmi = []; mp.fcoo = []; mp.active = 'dmi'; applySource(mp);
+        for (i = 0; i < D.frameCount; i++) {
           (function (mp, time) {
-            var img = document.createElement('img'), fr = { time: time, img: img, state: 'loading', attempts: 1 }, myGen = gen;
-            img.onload = function () { fr.state = 'ok'; };
-            img.onerror = function () {
-              fr.state = 'failed';
-              // Try again later (a new address each time so the browser does not reuse the failed answer)
-              if (fr.attempts >= D.maxAttempts) return;
-              var delay = fr.attempts <= D.retryDelaysMs.length ? D.retryDelaysMs[fr.attempts - 1] : D.retryEveryMs;
-              setTimeout(function () {
-                if (myGen !== gen) return;      // a new hour has started
-                fr.attempts++;
-                img.src = imgUrl(mp.layer, time, fr.attempts);
-              }, delay);
-            };
-            img.alt = ''; img.className = 'mapimg'; img.referrerPolicy = 'no-referrer';
-            mp.box.insertBefore(img, mp.box.firstChild);
-            img.src = imgUrl(mp.layer, time, 0);
-            mp.frames.push(fr);
-          })(maps[k], baseHour + i * 3600000);
+            mp.dmi.push({ time: time, parts: [makePart(mp, 'l-dmi', function (a) { return dmiUrl(mp.layer, time, a); }, myGen)] });
+            if (mp.hasFcoo) mp.fcoo.push({ time: time, parts: [
+              makePart(mp, 'l-val', function (a) { return fcoUrl(mp.fk + 'val', time, a); }, myGen),
+              makePart(mp, 'l-dir', function (a) { return fcoUrl(mp.fk + 'dir', time, a); }, myGen)] });
+          })(mp, baseHour + i * 3600000);
         }
       }
       renderDots(); step();
     }
+    function switchSource() {
+      for (var k = 0; k < n; k++) if (maps[k].hasFcoo) { maps[k].active = maps[k].active === 'dmi' ? 'fcoo' : 'dmi'; applySource(maps[k]); }
+      loops = 0; shown = -1;
+    }
     function step() {
-      var loading = 0, ok = [], i;
+      var loading = 0, ok = [], i, k;
       for (i = 0; i < D.frameCount; i++) { var st = stepState(i); if (st === 'loading') loading++; else if (st === 'ok') ok.push(i); }
       if (!ok.length) {
         if (loading) { setStatus(TEXT.loading); loopT = setTimeout(step, 700); return; }
-        setStatus(TEXT.loadFailed); for (var k = 0; k < n; k++) maps[k].clock.textContent = '–';
+        setStatus(TEXT.loadFailed); for (k = 0; k < n; k++) maps[k].clock.textContent = '–';
         // Retries are running; keep checking. If every image has used up its attempts, start over after a minute.
         var exhausted = true;
-        for (var mi = 0; mi < n; mi++) for (var fi = 0; fi < D.frameCount; fi++) if (maps[mi].frames[fi].attempts < D.maxAttempts) exhausted = false;
+        for (k = 0; k < n; k++) for (i = 0; i < D.frameCount; i++) { var fp = maps[k][maps[k].active][i].parts; for (var pi = 0; pi < fp.length; pi++) if (fp[pi].attempts < D.maxAttempts) exhausted = false; }
         if (exhausted) retryT = setTimeout(build, 60000); else loopT = setTimeout(step, 2000);
         return;
       }
@@ -502,6 +643,11 @@
       setStatus(missing > 0 ? TEXT.missingFrames(missing, D.frameCount) : '');
       var next = -1;
       for (i = 1; i <= D.frameCount; i++) { var c = (shown + i + D.frameCount) % D.frameCount; if (stepState(c) === 'ok') { next = c; break; } }
+      // Back at the start of the loop: count it, and switch source after enough loops
+      if (next === ok[0] && shown !== -1) {
+        loops++;
+        if (F.enabled && loops >= F.loopsPerSource) { switchSource(); step(); return; }
+      }
       show(next);
       loopT = setTimeout(step, next === ok[0] ? D.firstFrameMs : D.frameMs);
     }
